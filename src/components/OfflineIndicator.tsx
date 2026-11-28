@@ -3,11 +3,16 @@ import { getTranslations } from '../game/i18n';
 import type { LanguageCode } from '../game/types';
 
 export const OfflineIndicator: React.FC<{ language: LanguageCode }> = ({ language }) => {
+  const isNativeApp =
+    typeof window !== 'undefined' &&
+    (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.() ===
+      true;
   const [isOnline, setIsOnline] = useState(
     typeof navigator !== 'undefined' ? navigator.onLine : true,
   );
 
   useEffect(() => {
+    if (isNativeApp) return;
     let offlineTimer: number | null = null;
     const clearOfflineTimer = () => {
       if (offlineTimer !== null) {
@@ -37,9 +42,9 @@ export const OfflineIndicator: React.FC<{ language: LanguageCode }> = ({ languag
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
     };
-  }, []);
+  }, [isNativeApp]);
 
-  if (isOnline) return null;
+  if (isNativeApp || isOnline) return null;
 
   const t = getTranslations(language);
 

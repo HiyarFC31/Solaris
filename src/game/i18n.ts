@@ -291,6 +291,7 @@ export interface TranslationSet {
     timeOfDayToasts: Record<TimeOfDayPhase, string>;
     qualityToast: (label: string) => string;
     offlineToast: string;
+    apkOnlineMissingUrlToast: string;
     onlineConnectedToast: (room: string) => string;
     playerJoinedToast: (name: string) => string;
     playerLeftToast: (name: string) => string;
@@ -631,6 +632,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       },
       qualityToast: (label) => `Grafik Kalitesi: ${label}`,
       offlineToast: 'Çevrimdışı (Tek Oyunculu) moda geçildi.',
+      apkOnlineMissingUrlToast: 'APK çevrimiçi modu için VITE_WS_URL sunucu adresi gerekli. Tek oyunculu modda devam ediliyor.',
       onlineConnectedToast: (room) => `Online Oda Bağlandı (${room})!`,
       playerJoinedToast: (name) => `${name} Antalya'ya katıldı!`,
       playerLeftToast: (name) => `${name} oyundan ayrıldı.`,
@@ -971,6 +973,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       },
       qualityToast: (label) => `Graphics Quality: ${label}`,
       offlineToast: 'Switched to Offline (Single Player) mode.',
+      apkOnlineMissingUrlToast: 'Online mode in APK requires VITE_WS_URL configured at build time. Staying in Single Player.',
       onlineConnectedToast: (room) => `Connected to Online Room (${room})!`,
       playerJoinedToast: (name) => `${name} joined Antalya!`,
       playerLeftToast: (name) => `${name} left the game.`,
@@ -1311,6 +1314,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       },
       qualityToast: (label) => `Grafikqualität: ${label}`,
       offlineToast: 'In den Offline-Modus (Einzelspieler) gewechselt.',
+      apkOnlineMissingUrlToast: 'Für den APK-Onlinemodus muss VITE_WS_URL konfiguriert sein. Einzelspieler bleibt aktiv.',
       onlineConnectedToast: (room) => `Mit Online-Raum verbunden (${room})!`,
       playerJoinedToast: (name) => `${name} ist Antalya beigetreten!`,
       playerLeftToast: (name) => `${name} hat das Spiel verlassen.`,
@@ -1651,6 +1655,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       },
       qualityToast: (label) => `Качество графики: ${label}`,
       offlineToast: 'Переключено в офлайн-режим (одиночная игра).',
+      apkOnlineMissingUrlToast: 'Для онлайн-режима в APK нужен VITE_WS_URL. Продолжение в одиночном режиме.',
       onlineConnectedToast: (room) => `Подключено к онлайн-комнате (${room})!`,
       playerJoinedToast: (name) => `${name} прибыл в Анталью!`,
       playerLeftToast: (name) => `${name} покинул игру.`,
@@ -1991,6 +1996,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       },
       qualityToast: (label) => `グラフィック品質: ${label}`,
       offlineToast: 'オフライン（シングルプレイ）モードに切り替えました。',
+      apkOnlineMissingUrlToast: 'APKのオンラインモードには VITE_WS_URL の設定が必要です。シングルプレイで続行します。',
       onlineConnectedToast: (room) => `オンラインルーム (${room}) に接続しました！`,
       playerJoinedToast: (name) => `${name} が アンタルヤ に参加しました！`,
       playerLeftToast: (name) => `${name} がゲームから退出しました。`,

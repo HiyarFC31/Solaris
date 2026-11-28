@@ -24,10 +24,10 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   const t = getTranslations(language);
 
   return (
-    <div className="fixed inset-0 z-20 flex flex-col justify-between p-8 md:p-12 pointer-events-none bg-gradient-to-t from-[#0d0a16]/90 via-[#0d0a16]/25 to-[#0d0a16]/55">
+    <div className="fixed inset-0 z-20 safe-area-pad flex flex-col justify-between p-4 sm:p-8 md:p-12 overflow-y-auto pointer-events-none bg-gradient-to-t from-[#0d0a16]/90 via-[#0d0a16]/25 to-[#0d0a16]/55">
       {/* Top Bar: Settings & Sound Toggle */}
-      <div className="flex items-center justify-between gap-3">
-        <div className="text-xs font-mono-num tracking-[0.26em] uppercase text-[#ffb472]/85">
+      <div className="flex items-center justify-between gap-2 sm:gap-3 shrink-0">
+        <div className="text-[10px] sm:text-xs font-mono-num tracking-[0.2em] sm:tracking-[0.26em] uppercase text-[#ffb472]/85 truncate">
           {t.title.tagline}
         </div>
         <div className="flex items-center gap-2 pointer-events-auto">
@@ -53,11 +53,11 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       </div>
 
       {/* Center-Left Hero Lockup over Calm Negative Space */}
-      <div className="max-w-xl my-auto">
+      <div className="max-w-xl my-auto py-2">
         {/* Bespoke Inline SVG Title Emblem */}
         <svg
           viewBox="0 0 560 168"
-          className="w-full max-w-[500px] h-auto mb-5 drop-shadow-[0_10px_28px_rgba(0,0,0,0.65)]"
+          className="w-full max-w-[270px] sm:max-w-[420px] md:max-w-[500px] h-auto mb-2 sm:mb-5 drop-shadow-[0_10px_28px_rgba(0,0,0,0.65)]"
           aria-label="Theft at Solaris"
         >
           <defs>
@@ -116,23 +116,23 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           <rect x="148" y="146" width="265" height="4" rx="2" fill="#00f5d4" />
         </svg>
 
-        <p className="text-sm md:text-base text-white/80 leading-relaxed mb-7 max-w-md">
+        <p className="text-xs sm:text-sm md:text-base text-white/80 leading-relaxed mb-3 sm:mb-7 max-w-md">
           {t.title.description}
         </p>
 
-        <div className="flex flex-wrap items-center gap-3.5">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3.5">
           <button
             type="button"
             onClick={onStart}
-            className="pointer-events-auto group flex items-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-[#ff7b54] to-[#ff3d7f] text-white font-display font-bold text-lg tracking-wider uppercase shadow-[0_12px_32px_rgba(255,61,127,0.38)] hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer"
+            className="pointer-events-auto group flex items-center gap-2.5 sm:gap-3 px-5 py-2.5 sm:px-8 sm:py-4 rounded-xl bg-gradient-to-r from-[#ff7b54] to-[#ff3d7f] text-white font-display font-bold text-sm sm:text-lg tracking-wider uppercase shadow-[0_12px_32px_rgba(255,61,127,0.38)] hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer"
           >
-            <Play className="w-5 h-5 fill-current" />
+            <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
             <span>{t.title.startBtn}</span>
           </button>
           <button
             type="button"
             onClick={onStartOnline}
-            className="pointer-events-auto flex items-center gap-2.5 px-6 py-4 rounded-xl bg-[#0e2a2d]/95 border border-[#00f5d4]/70 text-[#6ef3d6] font-display font-bold text-base tracking-wider uppercase shadow-[0_10px_28px_rgba(0,245,212,0.18)] hover:bg-[#13383c] hover:text-white hover:border-[#00f5d4] active:scale-[0.98] transition-all cursor-pointer"
+            className="pointer-events-auto flex items-center gap-2 sm:gap-2.5 px-4 py-2.5 sm:px-6 sm:py-4 rounded-xl bg-[#0e2a2d]/95 border border-[#00f5d4]/70 text-[#6ef3d6] font-display font-bold text-xs sm:text-base tracking-wider uppercase shadow-[0_10px_28px_rgba(0,245,212,0.18)] hover:bg-[#13383c] hover:text-white hover:border-[#00f5d4] active:scale-[0.98] transition-all cursor-pointer"
           >
             <Globe className="w-4 h-4 text-[#00f5d4]" />
             <span>{t.settings.playOnline}</span>
@@ -140,19 +140,19 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           <button
             type="button"
             onClick={onOpenSettings}
-            className="pointer-events-auto flex items-center gap-2.5 px-5 py-4 rounded-xl bg-[#161224]/92 border border-white/20 text-white/85 font-display font-bold text-base tracking-wider uppercase hover:border-[#ffbe0b]/65 hover:text-white transition-all cursor-pointer"
+            className="pointer-events-auto flex items-center gap-2 sm:gap-2.5 px-4 py-2.5 sm:px-5 sm:py-4 rounded-xl bg-[#161224]/92 border border-white/20 text-white/85 font-display font-bold text-xs sm:text-base tracking-wider uppercase hover:border-[#ffbe0b]/65 hover:text-white transition-all cursor-pointer"
           >
             <SlidersHorizontal className="w-4 h-4 text-[#ffbe0b]" />
             <span>{t.title.settingsHeroBtn}</span>
           </button>
-          <span className="text-xs font-mono-num text-white/60 uppercase tracking-wider">
+          <span className="hidden sm:inline text-xs font-mono-num text-white/60 uppercase tracking-wider">
             {t.title.enterHint}
           </span>
         </div>
       </div>
 
       {/* Bottom: Single Flat Control-Hint Line */}
-      <div className="border-t border-white/10 pt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-white/75 font-mono-num">
+      <div className="border-t border-white/10 pt-2 sm:pt-4 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-xs text-white/75 font-mono-num shrink-0">
         <span>{t.title.controlsLine}</span>
       </div>
     </div>

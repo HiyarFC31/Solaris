@@ -241,7 +241,7 @@ export const GameHud: React.FC<GameHudProps> = ({
   );
 
   return (
-    <div className="fixed inset-0 z-10 pointer-events-none flex flex-col justify-between p-3 sm:p-4 md:p-5">
+    <div className="fixed inset-0 z-10 pointer-events-none flex flex-col justify-between p-3 sm:p-4 md:p-5 safe-area-pad">
       {/* Top Perimeter Row */}
       <div className="flex items-start justify-between gap-3">
         {/* Top-Left: Mission Card + Collapsible Online Chat */}

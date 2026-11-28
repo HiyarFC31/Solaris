@@ -6,6 +6,16 @@
     "androidScheme": "https"
   },
   "android": {
-    "backgroundColor": "#120d1d"
+    "backgroundColor": "#120d1d",
+    "allowMixedContent": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 900,
+      "launchAutoHide": true,
+      "backgroundColor": "#120d1d",
+      "showSpinner": false
+    }
   }
 }

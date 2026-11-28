@@ -165,6 +165,35 @@ export default function App() {
     engineRef.current?.setFullMapCanvas(fullMapRef.current);
   }, [hud.phase, touchEnabled]);
 
+  useEffect(() => {
+    const onBackButton = (ev: Event) => {
+      ev.preventDefault?.();
+      if (settingsOpen) {
+        setSettingsOpen(false);
+        if (resumeOnSettingsCloseRef.current) {
+          resumeOnSettingsCloseRef.current = false;
+          engineRef.current?.resumeGame();
+        }
+        return;
+      }
+      if (hud.phase === 'map') {
+        engineRef.current?.closeMap();
+      } else if (hud.phase === 'shop') {
+        engineRef.current?.closeWeaponShop();
+      } else if (hud.phase === 'clothing') {
+        engineRef.current?.closeClothingShop();
+      } else if (hud.phase === 'barber') {
+        engineRef.current?.closeBarberShop();
+      } else if (hud.phase === 'playing') {
+        engineRef.current?.pauseGame();
+      } else if (hud.phase === 'paused') {
+        engineRef.current?.resumeGame();
+      }
+    };
+    document.addEventListener('backbutton', onBackButton);
+    return () => document.removeEventListener('backbutton', onBackButton);
+  }, [settingsOpen, hud.phase]);
+
   const handleStart = useCallback(() => {
     engineRef.current?.startGame();
   }, []);
@@ -392,7 +421,7 @@ export default function App() {
   );
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-[#120d1d]">
+    <div className="relative w-screen h-screen h-dvh overflow-hidden bg-[#120d1d]">
       {/* Isolated WebGL Mount Container */}
       <div ref={mountRef} className="absolute inset-0 w-full h-full" />
 

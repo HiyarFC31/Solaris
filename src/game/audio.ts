@@ -47,6 +47,18 @@ export class ProceduralAudio {
     return this.muted;
   }
 
+  public suspend(): void {
+    if (this.ctx && this.ctx.state === 'running') {
+      void this.ctx.suspend();
+    }
+  }
+
+  public resume(): void {
+    if (this.ctx && this.ctx.state === 'suspended' && !this.muted) {
+      void this.ctx.resume();
+    }
+  }
+
   public unlock(): void {
     if (this.unlocked && this.ctx) {
       if (this.ctx.state === 'suspended') {

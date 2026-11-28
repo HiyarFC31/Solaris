@@ -6,6 +6,9 @@
   "scripts": {
     "dev": "tsx server.ts",
     "build": "vite build",
+    "build:apk": "VITE_CAPACITOR=true vite build",
+    "cap:android:prepare": "node scripts/prepare-android-apk.mjs",
+    "cap:sync": "VITE_CAPACITOR=true vite build && npx cap sync android && node scripts/prepare-android-apk.mjs",
     "start": "node server.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",

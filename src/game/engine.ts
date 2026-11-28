@@ -879,6 +879,8 @@ export class GtaGameEngine {
   private onKeyDownBound: (e: KeyboardEvent) => void;
   private onKeyUpBound: (e: KeyboardEvent) => void;
   private onBlurBound: () => void;
+  private onVisibilityChangeBound: () => void;
+  private onPageHideBound: () => void;
   private onResizeBound: () => void;
   private onMouseMoveBound: (e: MouseEvent) => void;
   private onMouseDownBound: (e: MouseEvent) => void;
@@ -916,6 +918,8 @@ export class GtaGameEngine {
     this.onKeyDownBound = this.handleKeyDown.bind(this);
     this.onKeyUpBound = this.handleKeyUp.bind(this);
     this.onBlurBound = this.handleBlur.bind(this);
+    this.onVisibilityChangeBound = this.handleVisibilityChange.bind(this);
+    this.onPageHideBound = this.handlePageHide.bind(this);
     this.onResizeBound = this.handleResize.bind(this);
     this.onMouseMoveBound = this.handleMouseMove.bind(this);
     this.onMouseDownBound = this.handleMouseDown.bind(this);
@@ -1010,14 +1014,16 @@ export class GtaGameEngine {
   private getTargetDpr(w: number, h: number): number {
     if (this.isSoftwareGl) return 1;
     const pixels = w * h;
+    const isHighDpiTouch =
+      window.devicePixelRatio > 2 && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
     if (this.graphicsQuality === 'performance') {
       return pixels > 1400000 ? 0.95 : 1.0;
     }
     if (this.graphicsQuality === 'balanced') {
-      const maxDpr = pixels > 1600000 ? 1.15 : 1.3;
+      const maxDpr = isHighDpiTouch ? 1.2 : pixels > 1600000 ? 1.15 : 1.3;
       return Math.min(window.devicePixelRatio, maxDpr);
     }
-    const maxDpr = pixels > 2000000 ? 1.35 : 1.6;
+    const maxDpr = isHighDpiTouch ? 1.4 : pixels > 2000000 ? 1.35 : 1.6;
     return Math.min(window.devicePixelRatio, maxDpr);
   }
 
@@ -2751,6 +2757,16 @@ export class GtaGameEngine {
     this.emitHud();
 
     const customWsUrl = (import.meta.env.VITE_WS_URL as string | undefined)?.trim();
+    const isNativeCapacitor =
+      (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.() ===
+        true || window.location.protocol === 'capacitor:';
+    if (!customWsUrl && isNativeCapacitor) {
+      this.onlineDesired = false;
+      this.onlineStatus = 'offline';
+      this.showToast(getTranslations(this.language).engine.apkOnlineMissingUrlToast, 'mission');
+      this.emitHud();
+      return;
+    }
     const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     const url = customWsUrl || `${proto}//${window.location.host}/ws`;
     let socket: WebSocket;
@@ -3768,11 +3784,13 @@ export class GtaGameEngine {
     window.addEventListener('keydown', this.onKeyDownBound);
     window.addEventListener('keyup', this.onKeyUpBound);
     window.addEventListener('blur', this.onBlurBound);
+    window.addEventListener('pagehide', this.onPageHideBound);
     window.addEventListener('resize', this.onResizeBound);
     window.addEventListener('mousemove', this.onMouseMoveBound);
     window.addEventListener('mouseup', this.onMouseUpBound);
     window.addEventListener('gamepadconnected', this.onGamepadConnectedBound);
     window.addEventListener('gamepaddisconnected', this.onGamepadDisconnectedBound);
+    document.addEventListener('visibilitychange', this.onVisibilityChangeBound);
     document.addEventListener('pointerlockchange', this.onPointerLockChangeBound);
 
     const dom = this.renderer.domElement;
@@ -3843,6 +3861,27 @@ export class GtaGameEngine {
 
   private handleBlur(): void {
     this.clearAllInputs();
+  }
+
+  private handlePageHide(): void {
+    this.clearAllInputs();
+    this.audio.suspend();
+    if (this.phase === 'playing') {
+      this.pauseGame();
+    }
+  }
+
+  private handleVisibilityChange(): void {
+    if (document.hidden) {
+      this.clearAllInputs();
+      this.audio.suspend();
+      if (this.phase === 'playing') {
+        this.pauseGame();
+      }
+    } else {
+      this.lastTime = performance.now();
+      this.audio.resume();
+    }
   }
 
   private handleResize(): void {
@@ -12596,11 +12635,13 @@ export class GtaGameEngine {
     window.removeEventListener('keydown', this.onKeyDownBound);
     window.removeEventListener('keyup', this.onKeyUpBound);
     window.removeEventListener('blur', this.onBlurBound);
+    window.removeEventListener('pagehide', this.onPageHideBound);
     window.removeEventListener('resize', this.onResizeBound);
     window.removeEventListener('mousemove', this.onMouseMoveBound);
     window.removeEventListener('mouseup', this.onMouseUpBound);
     window.removeEventListener('gamepadconnected', this.onGamepadConnectedBound);
     window.removeEventListener('gamepaddisconnected', this.onGamepadDisconnectedBound);
+    document.removeEventListener('visibilitychange', this.onVisibilityChangeBound);
     document.removeEventListener('pointerlockchange', this.onPointerLockChangeBound);
 
     const dom = this.renderer.domElement;

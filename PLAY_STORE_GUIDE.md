@@ -41,8 +41,18 @@ Google Play Console (**Setup -> App integrity -> App signing**) içindeki **SHA-
 ---
 
 ## Otomatik APK Derleme (GitHub Actions + Capacitor)
-Projeye `.github/workflows/build-apk.yml` ve `capacitor.config.json` eklendi:
+Projeye `.github/workflows/build-apk.yml`, `scripts/prepare-android-apk.mjs` ve `capacitor.config.json` eklendi:
 1. Projeyi GitHub deponuza yükleyin (`main` veya `master` dalına push yapın).
-2. ~2-3 dakika bekleyin; GitHub deponuzun sağındaki **Releases** bölümüne doğrudan indirilebilir **`Theft-at-Solaris.apk`** dosyası otomatik yayınlanır (ZIP açmanız gerekmez).
+2. ~2-3 dakika bekleyin; GitHub deponuzun sağındaki **Releases** bölümüne doğrudan indirilebilir **`Theft-at-Solaris.apk`**, imzalı **`Theft-at-Solaris-release.apk`** ve Play Store için **`Theft-at-Solaris.aab`** dosyaları otomatik yayınlanır.
 3. APK içinde Online çok oyunculu modu harici bir sunucuya bağlamak isterseniz, GitHub **Actions → Build Android APK → Run workflow** ekranındaki `ws_url` alanına `wss://sunucunuz.run.app/ws` yazabilirsiniz.
+
+### Bilgisayarda Android Studio ile Yerel APK Alma
+```bash
+npm install --legacy-peer-deps
+npm install --no-save --legacy-peer-deps @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+npx cap add android
+npm run cap:sync
+cd android && ./gradlew assembleDebug
+```
+Oluşan APK dosyası `android/app/build/outputs/apk/debug/app-debug.apk` konumunda hazır olur.
 
