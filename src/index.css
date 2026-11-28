@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    touch-action: none;
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #120d1d;
+  }
+}
+
+.font-display {
+  font-family: 'Chakra Petch', system-ui, sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes wantedEscalateBox {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  18% {
+    transform: scale(1.1);
+    filter: brightness(1.45);
+  }
+  42% {
+    transform: scale(0.98);
+    filter: brightness(1.1);
+  }
+  64% {
+    transform: scale(1.05);
+    filter: brightness(1.3);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes wantedClearBox {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  30% {
+    transform: scale(1.06);
+    filter: brightness(1.3);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes wantedStrobeSweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  25% {
+    opacity: 0.75;
+  }
+  55% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(115%);
+  }
+}
+
+@keyframes wantedStarIgnite {
+  0% {
+    transform: scale(0.5) rotate(-18deg);
+    filter: brightness(2.1) drop-shadow(0 0 10px rgba(255, 190, 11, 0.95));
+  }
+  35% {
+    transform: scale(1.48) rotate(8deg);
+    filter: brightness(1.8) drop-shadow(0 0 14px rgba(255, 61, 127, 0.95));
+  }
+  68% {
+    transform: scale(0.92) rotate(-3deg);
+    filter: brightness(1.3) drop-shadow(0 0 8px rgba(255, 190, 11, 0.85));
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1) drop-shadow(0 0 4px rgba(255, 190, 11, 0.45));
+  }
+}
+
+@keyframes wantedStarRebound {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  30% {
+    transform: scale(1.2);
+    filter: brightness(1.45) drop-shadow(0 0 8px rgba(255, 190, 11, 0.8));
+  }
+}
+
+@keyframes wantedStarBurst {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(2.25);
+    opacity: 0;
+  }
+}
+
+@keyframes wantedStarExtinguish {
+  0% {
+    transform: scale(1.22);
+    opacity: 0.9;
+    filter: brightness(1.5) drop-shadow(0 0 8px rgba(0, 245, 212, 0.85));
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+@keyframes wantedChaseSirenGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 12px rgba(255, 61, 127, 0.32), inset 0 0 8px rgba(255, 61, 127, 0.14);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.34), inset 0 0 8px rgba(56, 189, 248, 0.14);
+  }
+}
+
+.animate-wanted-escalate {
+  animation: wantedEscalateBox 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-wanted-clear {
+  animation: wantedClearBox 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-wanted-strobe {
+  animation: wantedStrobeSweep 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-star-ignite {
+  animation: wantedStarIgnite 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-star-rebound {
+  animation: wantedStarRebound 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-star-burst {
+  animation: wantedStarBurst 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-star-extinguish {
+  animation: wantedStarExtinguish 0.55s ease-out;
+}
+
+.animate-wanted-siren {
+  animation: wantedChaseSirenGlow 1.15s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wanted-escalate,
+  .animate-wanted-clear,
+  .animate-wanted-strobe,
+  .animate-star-ignite,
+  .animate-star-rebound,
+  .animate-star-burst,
+  .animate-star-extinguish,
+  .animate-wanted-siren {
+    animation: none !important;
+  }
+}
+
